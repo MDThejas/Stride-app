@@ -6,7 +6,7 @@ let userId = null, routines = [], exercises = [], logs = [];
 let selectedDay = new Date().getDay(), chartWeek = null, chartExercise = null, chartMuscle = null;
 let progressExerciseId = '', currentView = 'today';
 
-const today = () => new Date().toLocaleDateString('en-CA');
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const esc = (v='') => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byDay = day => routines.find(r => r.day_of_week === day);
 const exercisesFor = id => exercises.filter(e => e.routine_id === id && e.active !== false).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
@@ -15,7 +15,6 @@ const toast = (msg, icon='✓') => window.showToast?.(msg, icon);
 
 export async function initGym(id) {
   userId = id;
-  await loadGymData();
   window.__openGym = openGymTracker;
   window.__gymTab = setView;
   window.__gymDay = day => { selectedDay = Number(day); renderRoutineEditor(); };
@@ -64,11 +63,12 @@ function setView(view) {
 }
 
 function renderGym() {
-  const routine = byDay(selectedDay);
+  const todayDay = new Date().getDay();
+  const routine = byDay(todayDay);
   const list = document.getElementById('gym-today-list');
   if (!list) return;
-  document.getElementById('gym-today-title').textContent = `${DAYS[selectedDay]} · ${routine?.name || 'Rest day'}`;
-  document.getElementById('gym-today-date').textContent = selectedDay === new Date().getDay() ? "Today's workout" : `${DAYS[selectedDay]}'s workout`;
+  document.getElementById('gym-today-title').textContent = `${DAYS[todayDay]} · ${routine?.name || 'Rest day'}`;
+  document.getElementById('gym-today-date').textContent = "Today's workout";
   const dayExercises = routine ? exercisesFor(routine.id) : [];
   const doneCount = dayExercises.filter(e=>logsFor(today(),e.id)?.completed).length;
   const progress = dayExercises.length ? Math.round(doneCount/dayExercises.length*100) : 0;
@@ -229,6 +229,11 @@ function renderGymCharts(complete) {
     const groups={};complete.forEach(l=>{const k=l.muscle_group||'Other';groups[k]=(groups[k]||0)+Number(l.volume_kg||0);});
     if(chartMuscle)chartMuscle.destroy();
     chartMuscle=new Chart(muscleCanvas,{type:'doughnut',data:{labels:Object.keys(groups),datasets:[{data:Object.values(groups),backgroundColor:['#8b7cf6','#22c55e','#f59e0b','#06b6d4','#ec4899','#f97316','#64748b'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#8892b0'}}}}});
+  }
+  const history=document.getElementById('gym-exercise-history');
+  if(history){
+    const rows=complete.filter(l=>(l.exercise_id||l.exercise_name)===progressExerciseId).sort((a,b)=>b.workout_date.localeCompare(a.workout_date));
+    history.innerHTML=rows.length?rows.map(l=>`<div class="gym-pr-row"><span>${esc(l.workout_date)}</span><span>${l.sets?.length||0} sets · ${Number(l.best_weight_kg||0)} kg · ${Number(l.volume_kg||0).toLocaleString('en-IN')} kg volume</span></div>`).join(''):'<div class="empty-state"><p>No history for this exercise yet.</p></div>';
   }
   const prs=document.getElementById('gym-pr-list');
   if(prs){
