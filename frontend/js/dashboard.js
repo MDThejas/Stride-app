@@ -83,7 +83,7 @@ export function showSection(id) {
     today: renderToday, manage: renderManage, stats: renderStats,
     progress: renderProgress, goals: renderGoals,
     achievements: renderAchievements, profile: renderProfile,
-    social: renderSocial, email: renderEmailSettings,
+    social: renderSocial,
   };
   map[id]?.();
 }
@@ -238,7 +238,6 @@ function showAF(pre = {}) {
   setVal('af-int',  pre.intensity||'Medium');
   setVal('af-rec',  pre.recurrence||'daily');
   setVal('af-note', pre.note||'');
-  document.querySelectorAll('.af-pill').forEach(p => p.classList.toggle('active', p.dataset.type === (pre.type||'🏃 Running')));
   setEl('af-form-title', S.editingId ? '✏️ Edit Activity' : '+ New Activity');
   const dr = document.getElementById('days-row');
   if (dr) dr.style.display = pre.recurrence === 'weekly' ? 'flex' : 'none';
@@ -256,7 +255,6 @@ async function submitAF() {
   const intensity  = document.getElementById('af-int')?.value;
   const recurrence = document.getElementById('af-rec')?.value;
   const note       = document.getElementById('af-note')?.value.trim();
-  const type       = document.querySelector('.af-pill.active')?.dataset.type || '🏃 Running';
   const days_of_week = recurrence === 'weekly'
     ? Array.from(document.querySelectorAll('.day-cb:checked')).map(c => parseInt(c.value))
     : [0,1,2,3,4,5,6];
@@ -268,11 +266,11 @@ async function submitAF() {
 
   try {
     if (S.editingId) {
-      const u = await updateActivity(S.editingId, { name, type, recurrence, days_of_week, duration: parseInt(duration), intensity, note });
+      const u = await updateActivity(S.editingId, { name, recurrence, days_of_week, duration: parseInt(duration), intensity, note });
       S.activities = S.activities.map(a => a.id === S.editingId ? u : a);
       showToast('Activity updated ✓', '✅');
     } else {
-      const n = await createActivity({ name, type, recurrence, days_of_week, duration, intensity, note });
+      const n = await createActivity({ name, recurrence, days_of_week, duration, intensity, note });
       S.activities.push(n);
       showToast('Activity created! 🎯', '✅');
     }
@@ -721,27 +719,6 @@ export async function renderSocial() {
 window.__acceptFriend = async(id)=>{ await acceptFriendRequest(id); renderSocial(); showToast('Friend accepted! 🎉','✅'); };
 window.__removeFriend = async(id)=>{ await removeFriend(id); renderSocial(); };
 
-// ══ EMAIL SETTINGS ════════════════════════════════════════
-export async function renderEmailSettings() {
-  const { data: profile } = await sb.from('profiles').select('weekly_email,summary_day,summary_email').eq('id',S.user.id).single();
-  if (!profile) return;
-  const toggle = document.getElementById('email-toggle');
-  const day    = document.getElementById('email-day');
-  const addr   = document.getElementById('email-addr');
-  if (toggle) toggle.checked = profile.weekly_email ?? true;
-  if (day)    day.value      = profile.summary_day || 'sunday';
-  if (addr)   addr.value     = profile.summary_email || S.user.email;
-  const saveBtn = document.getElementById('save-email-prefs');
-  if (saveBtn) saveBtn.onclick = async () => {
-    await sb.from('profiles').update({
-      weekly_email:  toggle?.checked ?? true,
-      summary_day:   day?.value || 'sunday',
-      summary_email: addr?.value.trim() || S.user.email,
-    }).eq('id', S.user.id);
-    showToast('Email preferences saved! 📧','✅');
-  };
-}
-
 // ══ NOTE MODAL ════════════════════════════════════════════
 let noteActId = null, noteDone = false;
 
@@ -793,12 +770,6 @@ export function initNoteModal() {
 
 // ══ MANAGE FORM INIT ══════════════════════════════════════
 export function initForms() {
-  document.querySelectorAll('.af-pill').forEach(p => {
-    p.addEventListener('click', () => {
-      document.querySelectorAll('.af-pill').forEach(x => x.classList.remove('active'));
-      p.classList.add('active');
-    });
-  });
   document.getElementById('af-rec')?.addEventListener('change', e => {
     const dr = document.getElementById('days-row');
     if (dr) dr.style.display = e.target.value==='weekly'?'flex':'none';

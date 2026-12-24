@@ -22,9 +22,6 @@ CREATE TABLE profiles (
   streak           INTEGER DEFAULT 0,
   best_streak      INTEGER DEFAULT 0,
   unlocked_badges  TEXT[]  DEFAULT '{}',
-  weekly_email     BOOLEAN DEFAULT TRUE,
-  summary_day      TEXT    DEFAULT 'sunday',
-  summary_email    TEXT    DEFAULT '',
   updated_at       TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -134,11 +131,10 @@ CREATE POLICY "profiles_friends_read" ON profiles
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO public.profiles (id, name, summary_email)
+  INSERT INTO public.profiles (id, name)
   VALUES (
     NEW.id,
-    COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email, '@', 1)),
-    LOWER(NEW.email)
+    COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email, '@', 1))
   )
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
@@ -150,11 +146,10 @@ CREATE TRIGGER on_auth_user_created
   FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();
 
 -- ── Step 9: BACKFILL existing users ───────────────────────
-INSERT INTO profiles (id, name, summary_email)
+INSERT INTO profiles (id, name)
 SELECT
   id,
-  COALESCE(raw_user_meta_data->>'name', split_part(email,'@',1)),
-  LOWER(email)
+  COALESCE(raw_user_meta_data->>'name', split_part(email,'@',1))
 FROM auth.users
 ON CONFLICT (id) DO NOTHING;
 

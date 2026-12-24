@@ -26,37 +26,6 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// ── Test email route ─────────────────────────────────────
-app.post('/api/test-email', async (req, res) => {
-  try {
-    if (!process.env.RESEND_API_KEY) {
-      return res.status(400).json({
-        error: 'RESEND_API_KEY not set'
-      });
-    }
-
-    const { sendTestEmail } = require('./services/weeklyEmail');
-    const { userId, authEmail, summaryEmail } = req.body;
-
-    await sendTestEmail(
-      userId,
-      authEmail,
-      summaryEmail
-    );
-
-    res.json({
-      success: true,
-      message: `Test email sent to ${summaryEmail || authEmail}`
-    });
-  } catch (error) {
-    console.error('Test email error:', error);
-
-    res.status(500).json({
-      error: error.message || 'Failed to send test email'
-    });
-  }
-});
-
 // ── 404 handler ──────────────────────────────────────────
 app.use((req, res) => {
   res.status(404).json({
@@ -79,16 +48,4 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`STRIDE backend running on http://localhost:${PORT}`);
 
-  // Start weekly email scheduler
-  if (process.env.RESEND_API_KEY) {
-    try {
-      const { startScheduler } = require('./services/weeklyEmail');
-      startScheduler();
-      console.log('✅ Weekly email scheduler started');
-    } catch (error) {
-      console.error('❌ Failed to start scheduler:', error);
-    }
-  } else {
-    console.log('⚠️ RESEND_API_KEY not set — weekly emails disabled');
-  }
 });
