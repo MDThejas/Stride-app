@@ -60,10 +60,6 @@
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         Friends
       </button>
-      <button class="nav-item" data-section="email" onclick="showSection('email')">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        Weekly Email
-      </button>
       <div class="sidebar-section-label" style="padding-top:14px">Rewards</div>
       <button class="nav-item" data-section="achievements" onclick="showSection('achievements')">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
@@ -163,47 +159,6 @@
           <div class="field">
             <label>Type</label>
             <div class="af-type-row">
-              <button class="af-pill active" data-type="🏃 Running">🏃 Running</button>
-              <button class="af-pill" data-type="🚴 Cycling">🚴 Cycling</button>
-              <button class="af-pill" data-type="🏊 Swimming">🏊 Swimming</button>
-              <button class="af-pill" data-type="💪 Gym">💪 Gym</button>
-              <button class="af-pill" data-type="🧘 Yoga">🧘 Yoga</button>
-              <button class="af-pill" data-type="🚶 Walking">🚶 Walking</button>
-              <button class="af-pill" data-type="⚽ Sport">⚽ Sport</button>
-              <button class="af-pill" data-type="🏋️ Cardio">🏋️ Cardio</button>
-              <button class="af-pill" data-type="📚 Study">📚 Study</button>
-              <button class="af-pill" data-type="🎯 Other">🎯 Other</button>
-            </div>
-          </div>
-          <div class="af-grid">
-            <div class="field"><label>Name</label><input class="form-input" id="af-name" type="text" placeholder="Morning run, Leg day…"></div>
-            <div class="field"><label>Duration (min)</label><input class="form-input" id="af-dur" type="number" value="30" min="1"></div>
-            <div class="field"><label>Intensity</label>
-              <select class="form-select" id="af-int">
-                <option value="Low">🟢 Low</option>
-                <option value="Medium" selected>🟡 Medium</option>
-                <option value="High">🔴 High</option>
-              </select>
-            </div>
-            <div class="field"><label>Recurrence</label>
-              <select class="form-select" id="af-rec">
-                <option value="daily" selected>Every day</option>
-                <option value="weekly">Specific days</option>
-                <option value="monthly">Once a month</option>
-                <option value="once">One time</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label>Days <span style="font-weight:400;color:var(--t3)">(for weekly)</span></label>
-              <div class="days-row" id="days-row">
-                <label class="day-lbl"><input type="checkbox" class="day-cb" value="1" checked> Mon</label>
-                <label class="day-lbl"><input type="checkbox" class="day-cb" value="2" checked> Tue</label>
-                <label class="day-lbl"><input type="checkbox" class="day-cb" value="3" checked> Wed</label>
-                <label class="day-lbl"><input type="checkbox" class="day-cb" value="4" checked> Thu</label>
-                <label class="day-lbl"><input type="checkbox" class="day-cb" value="5" checked> Fri</label>
-                <label class="day-lbl"><input type="checkbox" class="day-cb" value="6"> Sat</label>
-                <label class="day-lbl"><input type="checkbox" class="day-cb" value="0"> Sun</label>
-              </div>
             </div>
             <div class="field full">
               <label>Note <span style="font-weight:400;color:var(--t3)">(optional)</span></label>
@@ -346,39 +301,6 @@
         </div>
       </section>
 
-      <!-- ══ WEEKLY EMAIL ══════════════════════════════════ -->
-      <section id="sec-email" class="section hidden">
-        <div class="section-header">
-          <div><h1 class="section-title">Weekly Email</h1><p class="section-sub">Get a summary of your week every Sunday</p></div>
-        </div>
-        <div class="card" id="email-settings-form">
-          <div class="toggle-row">
-            <div><div class="toggle-label">Enable weekly summary email</div><div class="toggle-sub">Receive a recap every week with your stats, streak and badges</div></div>
-            <label class="toggle-switch"><input type="checkbox" id="email-toggle" checked><span class="toggle-slider"></span></label>
-          </div>
-          <div class="email-prefs-grid" style="margin-top:18px">
-            <div class="field"><label>Send on</label>
-              <select class="form-select" id="email-day">
-                <option value="monday">Monday</option>
-                <option value="sunday" selected>Sunday</option>
-                <option value="friday">Friday</option>
-              </select>
-            </div>
-            <div class="field"><label>Send to email</label><input class="form-input" id="email-addr" type="email" placeholder="your@email.com"></div>
-          </div>
-          <button class="btn btn-primary" id="save-email-prefs" style="margin-top:4px">Save preferences</button>
-        </div>
-        <div class="card" style="margin-top:18px">
-          <div class="card-title">📧 What the email includes</div>
-          <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
-            <div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="font-size:20px">🔥</span><span>Your current streak and whether you hit your goal</span></div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="font-size:20px">📊</span><span>Total activities completed that week</span></div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="font-size:20px">🏅</span><span>Any new badges or milestones you earned</span></div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="font-size:20px">📈</span><span>How you compared to the previous week</span></div>
-          </div>
-        </div>
-      </section>
-
       <!-- ══ PROFILE ═════════════════════════════════════ -->
       <section id="sec-profile" class="section hidden">
         <div class="section-header"><div><h1 class="section-title">Profile</h1></div></div>
@@ -449,7 +371,7 @@
 
 <script type="module">
   import { applyTheme, toggleTheme } from '../js/theme.js';
-  import { boot, showSection, setPeriod, initForms, initNoteModal, renderSocial, renderEmailSettings } from '../js/dashboard.js';
+  import { boot, showSection, setPeriod, initForms, initNoteModal, renderSocial } from '../js/dashboard.js';
 
   applyTheme();
   window.showSection = showSection;
@@ -461,7 +383,6 @@
   initForms();
   initNoteModal();
   window.renderSocial        = renderSocial;
-  window.renderEmailSettings = renderEmailSettings;
 
   // ── Mobile sidebar toggle ──────────────────────────────
   (function() {
