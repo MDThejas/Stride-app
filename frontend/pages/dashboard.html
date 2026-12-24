@@ -157,7 +157,7 @@
         <div class="card af-form" id="af-form">
           <div class="card-title" id="af-form-title">+ New Activity</div>
           <input type="hidden" id="af-type" value="Custom">
-          <div class="form-grid">
+          <div class="af-grid">
             <div class="field">
               <label for="af-name">Name</label>
               <input class="form-input" id="af-name" type="text" placeholder="Morning run, Leg day..." required>
@@ -182,16 +182,16 @@
               </select>
             </div>
           </div>
-          <div class="field full" id="days-row" style="display:none">
+          <div class="af-grid full days-row" id="days-row" style="display:none">
             <label>Days (for weekly)</label>
-            <div class="days-select">
-              <label><input class="day-cb" type="checkbox" value="0"> Sun</label>
-              <label><input class="day-cb" type="checkbox" value="1"> Mon</label>
-              <label><input class="day-cb" type="checkbox" value="2"> Tue</label>
-              <label><input class="day-cb" type="checkbox" value="3"> Wed</label>
-              <label><input class="day-cb" type="checkbox" value="4"> Thu</label>
-              <label><input class="day-cb" type="checkbox" value="5"> Fri</label>
-              <label><input class="day-cb" type="checkbox" value="6"> Sat</label>
+            <div class="days-select" style="display:flex;flex-wrap:wrap;gap:10px">
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="0"> Sun</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="1"> Mon</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="2"> Tue</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="3"> Wed</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="4"> Thu</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="5"> Fri</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="6"> Sat</label>
             </div>
           </div>
           <div class="field full">
