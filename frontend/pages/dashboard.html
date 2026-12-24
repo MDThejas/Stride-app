@@ -156,18 +156,51 @@
 
         <div class="card af-form" id="af-form">
           <div class="card-title" id="af-form-title">+ New Activity</div>
-          <div class="field">
-            <label>Type</label>
-            <div class="af-type-row">
+          <input type="hidden" id="af-type" value="Custom">
+          <div class="af-grid">
+            <div class="field">
+              <label for="af-name">Name</label>
+              <input class="form-input" id="af-name" type="text" placeholder="Morning run, Leg day..." required>
             </div>
-            <div class="field full">
-              <label>Note <span style="font-weight:400;color:var(--t3)">(optional)</span></label>
-              <input class="form-input" id="af-note" type="text" placeholder="Outdoor only, bring water…">
+            <div class="field">
+              <label for="af-dur">Duration (min)</label>
+              <input class="form-input" id="af-dur" type="number" min="1" value="30">
             </div>
+            <div class="field">
+              <label for="af-int">Intensity</label>
+              <select class="form-input" id="af-int">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="af-rec">Recurrence</label>
+              <select class="form-input" id="af-rec">
+                <option value="daily">Every day</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+          </div>
+          <div class="af-grid full days-row" id="days-row" style="display:none">
+            <label>Days (for weekly)</label>
+            <div class="days-select" style="display:flex;flex-wrap:wrap;gap:10px">
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="0"> Sun</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="1"> Mon</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="2"> Tue</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="3"> Wed</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="4"> Thu</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="5"> Fri</label>
+              <label class="day-lbl"><input class="day-cb" type="checkbox" value="6"> Sat</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="af-note">Note <span style="font-weight:400;color:var(--t3)">(optional)</span></label>
+            <input class="form-input" id="af-note" type="text" placeholder="Outdoor only, bring water…">
           </div>
           <div class="af-btns">
             <button class="btn btn-primary" id="af-submit">Save Activity</button>
-            <button class="btn btn-ghost"   id="af-cancel">Cancel</button>
+            <button class="btn btn-ghost" id="af-cancel">Cancel</button>
           </div>
         </div>
 
