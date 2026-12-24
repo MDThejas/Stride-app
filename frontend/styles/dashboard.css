@@ -725,3 +725,35 @@
   .progress-kpi-row { grid-template-columns: 1fr; }
   .today-chip       { font-size: 11px; padding: 4px 10px; }
 }
+
+/* ══ GYM TRACKER ═══════════════════════════════════════════ */
+.gym-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.gym-tab,.gym-day-tab{padding:8px 15px;border:1px solid var(--border);border-radius:var(--r-full);background:transparent;color:var(--t2);font-size:13px;font-weight:600;cursor:pointer}
+.gym-tab.active,.gym-day-tab.active{background:var(--p-grad);border-color:transparent;color:#fff;box-shadow:var(--s-p)}
+.gym-today-hero{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center;margin-bottom:18px}
+.gym-today-hero h2{font-family:var(--font-head);font-size:21px;margin:4px 0}
+.gym-eyebrow{font-size:11px;color:var(--p-light);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.gym-progress-ring{width:58px;height:58px;border:4px solid var(--border-2);border-radius:50%;display:grid;place-items:center;color:var(--p-light);font-weight:700}
+.gym-progress-track{grid-column:1/-1;height:7px;background:var(--bg-4);border-radius:20px;overflow:hidden}
+.gym-progress-track>div{height:100%;width:0;background:var(--p-grad);border-radius:20px;transition:width .25s}
+.gym-exercise-row{display:flex;align-items:flex-start;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
+.gym-exercise-row:last-child{border-bottom:0}
+.gym-exercise-row.done .gym-exercise-name{text-decoration:line-through;color:var(--t3)}
+.gym-check{width:25px;height:25px;border-radius:50%;border:2px solid var(--border-2);background:transparent;color:#fff;flex-shrink:0;cursor:pointer;font-weight:700}
+.gym-check.checked{background:var(--green);border-color:var(--green)}
+.gym-exercise-main{flex:1;min-width:0}
+.gym-exercise-name{font-weight:700;font-size:14px}
+.gym-exercise-meta{font-size:12px;color:var(--t3);margin-top:4px}
+.gym-log-inputs{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.gym-log-inputs label{font-size:11px;color:var(--t3);display:flex;flex-direction:column;gap:4px}
+.gym-log-inputs input{width:105px}
+.gym-log-inputs input,.gym-add-grid input,.gym-add-grid select{background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r1);padding:8px 10px;color:var(--t1);font:inherit}
+.gym-exercise-status{font-size:11px;color:var(--t3);padding-top:4px}
+.gym-routine-days{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.gym-routine-exercise,.gym-pr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.gym-routine-exercise:last-child,.gym-pr-row:last-child{border-bottom:0}
+.gym-add-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gym-open{color:var(--p-light);border-color:rgba(108,99,255,.35);min-width:36px}
+.gym-open:hover{background:var(--p-dim)}
+#gym-progress-exercise{background:var(--bg-3);color:var(--t1);border:1px solid var(--border);border-radius:var(--r1);padding:8px}
+@media(max-width:600px){.gym-add-grid{grid-template-columns:1fr}.gym-today-hero{grid-template-columns:1fr auto}.gym-exercise-status{display:none}.gym-routine-exercise{align-items:flex-start}}
