@@ -4,7 +4,7 @@ const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Satur
 const SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 let userId = null, routines = [], exercises = [], logs = [];
 let selectedDay = new Date().getDay(), chartWeek = null, chartExercise = null, chartMuscle = null;
-let progressExerciseId = '';
+let progressExerciseId = '', currentView = 'today';
 
 const today = () => new Date().toLocaleDateString('en-CA');
 const esc = (v='') => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +18,7 @@ export async function initGym(id) {
   await loadGymData();
   window.__openGym = openGymTracker;
   window.__gymTab = setView;
-  window.__gymDay = day => { selectedDay = Number(day); renderGym(); };
+  window.__gymDay = day => { selectedDay = Number(day); renderRoutineEditor(); };
   window.__gymAddExercise = addExercise;
   window.__gymDeleteExercise = deleteExercise;
   window.__gymSaveRoutineName = saveRoutineName;
@@ -55,9 +55,11 @@ export function closeGymTracker() {
 }
 
 function setView(view) {
+  currentView = view;
   document.querySelectorAll('.gym-tab').forEach(b=>b.classList.toggle('active',b.dataset.gymTab===view));
   document.querySelectorAll('.gym-view').forEach(v=>v.classList.toggle('hidden',v.id!==`gym-view-${view}`));
   if (view==='progress') renderProgress();
+  else if (view==='routine') renderRoutineEditor();
   else renderGym();
 }
 
@@ -214,6 +216,7 @@ function renderGymCharts(complete) {
   if(select){
     if(!progressExerciseId||!available.some(x=>x.id===progressExerciseId))progressExerciseId=available[0]?.id||'';
     select.innerHTML=available.map(x=>`<option value="${esc(x.id)}" ${x.id===progressExerciseId?'selected':''}>${esc(x.name)}</option>`).join('')||'<option value="">No exercise history yet</option>';
+    select.onchange=()=>{progressExerciseId=select.value;renderProgress();};
   }
   const exerciseCanvas=document.getElementById('gym-exercise-chart');
   if(exerciseCanvas){
