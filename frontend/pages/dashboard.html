@@ -434,10 +434,11 @@
 
 <script type="module">
   import { applyTheme, toggleTheme } from '../js/theme.js';
-  import { boot, showSection, setPeriod, initForms, initNoteModal, renderSocial } from '../js/dashboard.js';
+  import { boot, showSection, setPeriod, initForms, initNoteModal, renderSocial, showToast } from '../js/dashboard.js';
 
   applyTheme();
   window.showSection = showSection;
+  window.showToast = showToast;
   window.setPeriod   = setPeriod;
 
   document.getElementById('dash-theme-btn')?.addEventListener('click', toggleTheme);
