@@ -234,6 +234,7 @@ function showAF(pre = {}) {
   f.style.display = 'block';
   f.scrollIntoView({ behavior:'smooth', block:'nearest' });
   setVal('af-name', pre.name||'');
+  setVal('af-type', pre.type||'Custom');
   setVal('af-dur',  pre.duration||30);
   setVal('af-int',  pre.intensity||'Medium');
   setVal('af-rec',  pre.recurrence||'daily');
@@ -251,6 +252,7 @@ function hideAF() {
 
 async function submitAF() {
   const name       = document.getElementById('af-name')?.value.trim();
+  const type       = document.getElementById('af-type')?.value || 'Custom';
   const duration   = document.getElementById('af-dur')?.value;
   const intensity  = document.getElementById('af-int')?.value;
   const recurrence = document.getElementById('af-rec')?.value;
@@ -266,11 +268,11 @@ async function submitAF() {
 
   try {
     if (S.editingId) {
-      const u = await updateActivity(S.editingId, { name, recurrence, days_of_week, duration: parseInt(duration), intensity, note });
+      const u = await updateActivity(S.editingId, { name, type, recurrence, days_of_week, duration: parseInt(duration), intensity, note });
       S.activities = S.activities.map(a => a.id === S.editingId ? u : a);
       showToast('Activity updated ✓', '✅');
     } else {
-      const n = await createActivity({ name, recurrence, days_of_week, duration, intensity, note });
+      const n = await createActivity({ name, type, recurrence, days_of_week, duration, intensity, note });
       S.activities.push(n);
       showToast('Activity created! 🎯', '✅');
     }
