@@ -14,6 +14,7 @@ import {
 import { fetchGoals, createGoal, incrementGoal, markGoalDone, deleteGoal } from './goals.js';
 import { BADGES, MILESTONES, getUnlockedBadges, checkAndUnlock, saveStreak } from './achievements.js';
 import { getFriends, getPendingRequests, sendFriendRequest, acceptFriendRequest, removeFriend } from './friends.js';
+import { initGym, closeGymTracker } from './gym.js';
 
 const TODAY = new Date().toISOString().split('T')[0];
 let barChartInst = null, pieChartInst = null, progChartInst = null;
@@ -61,6 +62,8 @@ export async function boot() {
   S.todayCompletions  = todayC;
   S.completionsByDate = groupCompletionsByDate(rangeC);
   S.streak            = computeStreak(S.activities, S.completionsByDate);
+  await initGym(S.user.id);
+  window.__closeGym = closeGymTracker;
 
   updateSidebarStreak();
 
@@ -213,6 +216,7 @@ function renderManageList() {
         </div>
       </div>
       <div class="manage-actions">
+        ${(a.name||'').trim().toLowerCase()==='gym' || /gym/i.test(a.type||'') ? `<button class="action-btn gym-open" onclick="window.__openGym()" title="Open Gym Tracker" aria-label="Open Gym Tracker">🏋️</button>` : ''}
         <button class="action-btn edit" onclick="window.__editAct('${a.id}')">✏️ Edit</button>
         <button class="action-btn del"  onclick="window.__delAct('${a.id}')">🗑️ Delete</button>
       </div>
