@@ -55,6 +55,10 @@ ALTER TABLE public.gym_routines ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.gym_exercises ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.gym_workout_logs ENABLE ROW LEVEL SECURITY;
 
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.gym_routines TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.gym_exercises TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.gym_workout_logs TO authenticated;
+
 DROP POLICY IF EXISTS "gym_routines_own" ON public.gym_routines;
 CREATE POLICY "gym_routines_own" ON public.gym_routines
   FOR ALL USING (auth.uid() = user_id)
