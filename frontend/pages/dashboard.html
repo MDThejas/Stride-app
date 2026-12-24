@@ -210,6 +210,36 @@
         </div>
       </section>
 
+<section id="sec-gym" class="section hidden">
+  <div class="section-header"><div><h1 class="section-title">Gym Tracker</h1><p class="section-sub">Your workout routine and gym-only progress</p></div><button class="btn btn-ghost btn-sm" onclick="window.__closeGym()">← My Activities</button></div>
+  <div class="gym-tabs">
+    <button class="gym-tab active" data-gym-tab="today" onclick="window.__gymTab('today')">Today's Workout</button>
+    <button class="gym-tab" data-gym-tab="routine" onclick="window.__gymTab('routine')">My Routine</button>
+    <button class="gym-tab" data-gym-tab="progress" onclick="window.__gymTab('progress')">Gym Progress</button>
+  </div>
+  <div class="gym-view" id="gym-view-today">
+    <div class="card gym-today-hero"><div><div class="gym-eyebrow" id="gym-today-date">Today's workout</div><h2 id="gym-today-title">Your workout</h2><p class="section-sub" id="gym-today-count">0 / 0 exercises completed</p></div><div class="gym-progress-ring"><strong id="gym-today-pct">0%</strong></div><div class="gym-progress-track"><div id="gym-today-fill"></div></div></div>
+    <div class="card"><div class="card-title">💪 Exercises</div><div id="gym-today-list"></div></div>
+  </div>
+  <div class="gym-view hidden" id="gym-view-routine">
+    <div class="card"><div class="card-title">📅 Weekly routine</div><div class="gym-routine-days" id="gym-routine-days"></div><div class="field" style="margin-top:16px"><label for="gym-routine-name">Routine name</label><input class="form-input" id="gym-routine-name" placeholder="Chest & Triceps"></div><button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="window.__gymSaveRoutineName()">Save routine name</button></div>
+    <div class="card"><div class="card-title">Exercises in this routine</div><div id="gym-routine-list"></div></div>
+    <div class="card"><div class="card-title">➕ Add exercise</div><div class="gym-add-grid">
+      <div class="field"><label for="gym-ex-name">Exercise name</label><input class="form-input" id="gym-ex-name" placeholder="Bench Press"></div>
+      <div class="field"><label for="gym-ex-muscle">Muscle group</label><select class="form-input" id="gym-ex-muscle"><option>Chest</option><option>Back</option><option>Shoulders</option><option>Biceps</option><option>Triceps</option><option>Legs</option><option>Core</option><option>Cardio</option><option>Other</option></select></div>
+      <div class="field"><label for="gym-ex-sets">Sets</label><input class="form-input" id="gym-ex-sets" type="number" min="1" value="3"></div>
+      <div class="field"><label for="gym-ex-reps">Reps per set</label><input class="form-input" id="gym-ex-reps" type="number" min="1" value="10"></div>
+      <div class="field"><label for="gym-ex-weight">Target weight (kg)</label><input class="form-input" id="gym-ex-weight" type="number" min="0" step="0.5" value="0"></div>
+    </div><button class="btn btn-primary" style="margin-top:14px" onclick="window.__gymAddExercise()">Add exercise</button></div>
+  </div>
+  <div class="gym-view hidden" id="gym-view-progress">
+    <div class="progress-kpi-row" id="gym-progress-kpis"></div>
+    <div class="grid-2" style="margin-bottom:18px"><div class="card"><div class="card-title">📅 Gym consistency · 8 weeks</div><div class="chart-wrap"><canvas id="gym-week-chart"></canvas></div></div><div class="card"><div class="card-title">🎯 Training by muscle group</div><div class="chart-wrap"><canvas id="gym-muscle-chart"></canvas></div></div></div>
+    <div class="card" style="margin-bottom:18px"><div class="period-row"><div class="card-title" style="margin:0">📈 Strength progression</div><select class="form-input" id="gym-progress-exercise" style="max-width:220px"></select></div><div class="chart-wrap" style="height:240px"><canvas id="gym-exercise-chart"></canvas></div></div>
+    <div class="card" style="margin-bottom:18px"><div class="card-title">🗓️ Exercise history</div><div id="gym-exercise-history"></div></div>
+    <div class="card"><div class="card-title">🏆 Personal bests</div><div id="gym-pr-list"></div></div>
+  </div>
+</section>
       <!-- ══ STATISTICS ══════════════════════════════════ -->
       <section id="sec-stats" class="section hidden">
         <div class="section-header">
@@ -404,10 +434,11 @@
 
 <script type="module">
   import { applyTheme, toggleTheme } from '../js/theme.js';
-  import { boot, showSection, setPeriod, initForms, initNoteModal, renderSocial } from '../js/dashboard.js';
+  import { boot, showSection, setPeriod, initForms, initNoteModal, renderSocial, showToast } from '../js/dashboard.js';
 
   applyTheme();
   window.showSection = showSection;
+  window.showToast = showToast;
   window.setPeriod   = setPeriod;
 
   document.getElementById('dash-theme-btn')?.addEventListener('click', toggleTheme);
